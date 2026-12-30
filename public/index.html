@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>PDF Submission Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><div class="brand"><span class="brand-icon">S</span> Scenee</div><span class="secure">● Secure submission</span></header>
+    <section class="intro"><div class="eyebrow">DOCUMENT SUBMISSION</div><h1>Submit your <span>PDF</span></h1><p>Select your name, attach your document, and we'll take care of the file naming.</p></section>
+    <section class="panel">
+      <form id="uploadForm">
+        <div class="field">
+          <label for="person">1. Select your name</label>
+          <input id="person" list="people" placeholder="Start typing your name..." autocomplete="off" required>
+          <datalist id="people"></datalist>
+          <small id="numberHint">Your assigned file number will appear here.</small>
+        </div>
+        <div class="field">
+          <label>2. Choose your PDF</label>
+          <label class="dropzone" for="pdf"><span class="upload-icon">↑</span><strong id="fileTitle">Choose a PDF file</strong><span id="fileSub">Click to browse · Maximum 20 MB</span><input id="pdf" type="file" accept="application/pdf,.pdf" required></label>
+        </div>
+        <div class="filename-preview"><span class="file-badge">PDF</span><div><small>FILE WILL BE SAVED AS</small><strong id="filename">Select your name first</strong></div></div>
+        <button id="submitBtn" type="submit" disabled><span>Upload PDF</span><span>→</span></button>
+        <p class="privacy">Your document will be sent to the organiser's Google Drive folder.</p>
+      </form>
+      <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+    </section>
+    <footer>Need help? Contact the person who shared this link.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
